@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Prescription</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+<div class="max-w-3xl mx-auto bg-white p-6 rounded shadow-md">
+    <h1 class="text-2xl font-bold mb-6">Create New Prescription</h1>
+
+    <form th:action="@{/prescriptions/create}" method="post" id="prescriptionForm" class="space-y-4">
+        <!-- Prescription Date -->
+        <div>
+            <label class="block mb-1">Prescription Date *</label>
+            <input type="date" name="prescriptionDate" id="prescriptionDate" class="w-full border px-3 py-2 rounded">
+        </div>
+
+        <!-- Patient Name -->
+        <div>
+            <label class="block mb-1">Patient Name *</label>
+            <input type="text" name="patientName" id="patientName" class="w-full border px-3 py-2 rounded">
+        </div>
+
+        <!-- Patient Age -->
+        <div>
+            <label class="block mb-1">Patient Age *</label>
+            <input type="number" name="patientAge" id="patientAge" min="0" max="120" class="w-full border px-3 py-2 rounded">
+        </div>
+
+        <!-- Patient Gender -->
+        <div>
+            <label class="block mb-1">Patient Gender *</label>
+            <select name="patientGender" id="patientGender" class="w-full border px-3 py-2 rounded">
+                <option value="">--Select--</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <!-- Diagnosis -->
+        <div>
+            <label class="block mb-1">Diagnosis</label>
+            <textarea name="diagnosis" id="diagnosis" class="w-full border px-3 py-2 rounded" rows="3"></textarea>
+        </div>
+
+        <!-- Medicines -->
+        <div>
+            <label class="block mb-1">Medicines</label>
+            <textarea name="medicines" id="medicines" class="w-full border px-3 py-2 rounded" rows="3"></textarea>
+        </div>
+
+        <!-- Next Visit Date -->
+        <div>
+            <label class="block mb-1">Next Visit Date</label>
+            <input type="date" name="nextVisitDate" id="nextVisitDate" class="w-full border px-3 py-2 rounded">
+        </div>
+
+        <div id="errorMessage" class="text-red-500 text-sm"></div>
+
+        <button type="submit" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">Save Prescription</button>
+    </form>
+</div>
+
+<script src="/js/validation.js"></script>
+<script>
+    attachPrescriptionValidation("prescriptionForm");
+</script>
+</body>
+</html>

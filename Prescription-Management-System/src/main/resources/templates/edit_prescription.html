@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Prescription</title>
+    <!-- Correct Tailwind Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+<div class="max-w-3xl mx-auto bg-white p-6 rounded shadow-md">
+    <h1 class="text-2xl font-bold mb-6 text-center">Edit Prescription</h1>
+
+    <form th:action="@{/prescriptions/edit}" method="post" id="prescriptionForm" class="space-y-4">
+        <input type="hidden" name="id" th:value="${prescription.id}">
+
+        <div>
+            <label class="block mb-1 font-medium">Prescription Date *</label>
+            <input type="date" name="prescriptionDate" id="prescriptionDate"
+                   th:value="${prescription.prescriptionDate}"
+                   class="w-full border px-3 py-2 rounded focus:outline-none focus:ring-2 focus:ring-yellow-400">
+        </div>
+
+        <div>
+            <label class="block mb-1 font-medium">Patient Name *</label>
+            <input type="text" name="patientName" id="patientName"
+                   th:value="${prescription.patientName}"
+                   class="w-full border px-3 py-2 rounded focus:outline-none focus:ring-2 focus:ring-yellow-400">
+        </div>
+
+        <div>
+            <label class="block mb-1 font-medium">Patient Age *</label>
+            <input type="number" name="patientAge" id="patientAge" min="0" max="120"
+                   th:value="${prescription.patientAge}"
+                   class="w-full border px-3 py-2 rounded focus:outline-none focus:ring-2 focus:ring-yellow-400">
+        </div>
+
+        <div>
+            <label class="block mb-1 font-medium">Patient Gender *</label>
+            <select name="patientGender" id="patientGender"
+                    class="w-full border px-3 py-2 rounded focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                <option value="">--Select--</option>
+                <option value="Male" th:selected="${prescription.patientGender == 'Male'}">Male</option>
+                <option value="Female" th:selected="${prescription.patientGender == 'Female'}">Female</option>
+                <option value="Other" th:selected="${prescription.patientGender == 'Other'}">Other</option>
+            </select>
+        </div>
+
+        <div>
+            <label class="block mb-1 font-medium">Diagnosis</label>
+            <textarea name="diagnosis" id="diagnosis" rows="3"
+                      class="w-full border px-3 py-2 rounded focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                      th:text="${prescription.diagnosis}"></textarea>
+        </div>
+
+        <div>
+            <label class="block mb-1 font-medium">Medicines</label>
+            <textarea name="medicines" id="medicines" rows="3"
+                      class="w-full border px-3 py-2 rounded focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                      th:text="${prescription.medicines}"></textarea>
+        </div>
+
+        <div>
+            <label class="block mb-1 font-medium">Next Visit Date</label>
+            <input type="date" name="nextVisitDate" id="nextVisitDate"
+                   th:value="${prescription.nextVisitDate}"
+                   class="w-full border px-3 py-2 rounded focus:outline-none focus:ring-2 focus:ring-yellow-400">
+        </div>
+
+        <div id="errorMessage" class="text-red-500 text-sm"></div>
+
+        <button type="submit"
+                class="w-full bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600 transition-colors">
+            Update Prescription
+        </button>
+    </form>
+</div>
+
+<script src="/js/validation.js"></script>
+<script>
+    attachPrescriptionValidation("prescriptionForm");
+</script>
+</body>
+</html>
